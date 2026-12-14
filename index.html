@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d1c">
-<title>VIVE | Repositorio Musical</title>
+<title>VIVE 2.0 | Laboratorio Musical</title>
 <style>
 :root{
 --bg:#080d1c;--panel:#121e34;--panel2:#192943;
@@ -14,28 +14,25 @@
 --green:#77e6a5;--red:#ff8585
 }
 *{box-sizing:border-box}
-body{
-margin:0;background:var(--bg);color:var(--text);
-font-family:Arial,sans-serif;padding:15px
-}
-header{text-align:center;padding:20px}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,sans-serif;padding:12px}
+header{text-align:center;padding:18px 5px}
 h1{font-size:48px;color:var(--cyan);margin:0}
 header p{color:var(--muted)}
-main{max-width:1050px;margin:auto}
-section{
-background:var(--panel);border:1px solid var(--line);
-border-radius:15px;padding:17px;margin-bottom:15px
-}
-h2{font-size:19px;color:var(--cyan);margin-top:0}
-label{display:block;color:var(--muted);margin:10px 0 6px}
+main{max-width:1150px;margin:auto}
+section{background:var(--panel);border:1px solid var(--line);
+border-radius:14px;padding:16px;margin:12px 0}
+h2{font-size:18px;color:var(--cyan);margin:0 0 13px}
+h3{font-size:15px;color:var(--gold)}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 6px}
 input,select{
 background:#080f20;color:white;border:1px solid var(--line);
-padding:12px;border-radius:8px;width:100%;font-size:15px
+padding:11px;border-radius:8px;width:100%;min-width:0
 }
 button{
 background:var(--panel2);color:white;border:1px solid var(--line);
-padding:11px 14px;border-radius:9px;cursor:pointer;
-font-weight:bold;margin:3px
+padding:10px 13px;border-radius:8px;cursor:pointer;margin:3px;
+font-weight:bold
 }
 button:active{transform:scale(.97)}
 .primary{background:#087e83;border-color:var(--cyan)}
@@ -43,456 +40,681 @@ button:active{transform:scale(.97)}
 .danger{background:#542b37;border-color:var(--red)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row>*{flex:1}
-.notes{
-display:grid;grid-template-columns:repeat(4,1fr);gap:7px
-}
-.note{
-padding:16px 4px;background:#172b48;
-border:1px solid #416080;font-size:18px
-}
-.note small{display:block;color:var(--muted);font-size:10px}
-.note.selected{background:#087e83;border-color:var(--cyan)}
-.staff{
-background:#f4f1e8;color:#172238;border-radius:10px;
-padding:15px;overflow-x:auto;min-height:145px
-}
-.staff svg{display:block;min-width:500px;width:100%}
-.pills{display:flex;gap:7px;flex-wrap:wrap}
-.pill{
-background:#20334e;border-radius:8px;padding:9px;
-border:1px solid var(--line);font-size:13px
-}
-#sequence{display:flex;gap:6px;flex-wrap:wrap;min-height:48px}
-.noteitem{
-background:#203b54;border:1px solid var(--cyan);
-border-radius:8px;padding:9px;text-align:center;
-min-width:55px
-}
-.noteitem small{display:block;color:var(--muted)}
-.result{color:var(--green);font-size:13px}
-.song{
-padding:12px;border:1px solid var(--line);
-border-radius:9px;margin:7px 0;
-display:flex;justify-content:space-between;align-items:center;
-gap:8px
-}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px}
+.muted{color:var(--muted);font-size:13px}
+.pill{background:#20334e;border:1px solid var(--line);
+padding:8px 10px;border-radius:20px;font-size:12px}
+.stats{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+.status{color:var(--green);font-size:13px;margin-top:10px}
+.piano-wrap{overflow-x:auto;padding:10px 2px}
+#piano{height:175px;display:flex;position:relative;
+width:max-content;min-width:100%;padding:0 3px}
+.key{position:relative;flex-shrink:0;cursor:pointer;
+border:1px solid #9aa4b5;border-radius:0 0 5px 5px}
+.white{width:43px;height:165px;background:#f5f5f1;color:#172238;
+z-index:1;display:flex;align-items:end;justify-content:center;
+padding-bottom:9px;font-size:11px}
+.black{width:27px;height:105px;background:#111827;color:white;
+z-index:3;margin-left:-13.5px;margin-right:-13.5px;
+border:1px solid #536078;border-radius:0 0 5px 5px;
+display:flex;align-items:end;justify-content:center;
+padding-bottom:7px;font-size:9px}
+.key.active{background:#55e8df!important;color:#071522}
+.key small{pointer-events:none}
+#sequence{display:flex;gap:6px;flex-wrap:wrap;min-height:50px}
+.noteitem{background:#203b54;border:1px solid var(--cyan);
+padding:9px;border-radius:8px;text-align:center;min-width:58px}
+.noteitem small{display:block;color:var(--muted);font-size:10px}
+.noteitem button{padding:3px 6px;margin-top:5px}
+.staff{background:#f5f2e9;border-radius:9px;overflow-x:auto;padding:8px}
+.staff svg{min-width:650px;width:100%;display:block}
+.song{border:1px solid var(--line);padding:11px;
+border-radius:9px;margin:7px 0;display:flex;
+justify-content:space-between;align-items:center;gap:7px}
+.song strong{display:block}
+.song small{color:var(--muted)}
+.instrument{min-height:65px}
 footer{text-align:center;color:var(--muted);padding:20px}
-@media(max-width:500px){
-.notes{grid-template-columns:repeat(3,1fr)}
-h1{font-size:40px}
-}
+@media(max-width:500px){.white{width:37px}.black{width:24px;margin-left:-12px;margin-right:-12px}h1{font-size:40px}}
 </style>
 </head>
 <body>
-
 <header>
 <h1>VIVE</h1>
-<p>Repositorio Universal de Creación Musical</p>
-<div class="pills" style="justify-content:center">
-<span class="pill">CREAR</span>
-<span class="pill">ESCUCHAR</span>
-<span class="pill">COMPONER</span>
-<span class="pill">GUARDAR</span>
+<p>Laboratorio Universal de Creación Musical · Versión 2.0</p>
+<div class="stats">
+<span class="pill">88 TECLAS</span>
+<span class="pill">12 NOTAS</span>
+<span class="pill">COMPOSICIÓN</span>
+<span class="pill">MELODÍAS</span>
+<span class="pill">BIBLIOTECA</span>
 </div>
 </header>
-
 <main>
 
 <section>
-<h2>01 · Mi estudio musical</h2>
+<h2>01 · Proyecto musical</h2>
 <label>Nombre de la composición</label>
-<input id="songName" placeholder="Mi primera canción">
-<div class="row">
-<div>
-<label>Octava</label>
+<input id="songName" value="Mi primera composición">
+<div class="grid">
+<div><label>Instrumento</label>
+<select id="instrument">
+<option value="piano">Piano</option>
+<option value="organ">Órgano</option>
+<option value="strings">Cuerdas</option>
+<option value="flute">Flauta</option>
+<option value="bass">Bajo</option>
+<option value="synth">Sintetizador</option>
+</select></div>
+<div><label>Octava de creación</label>
 <select id="octave">
-<option value="2">Octava 2</option>
-<option value="3">Octava 3</option>
-<option value="4" selected>Octava 4</option>
-<option value="5">Octava 5</option>
-<option value="6">Octava 6</option>
-</select>
-</div>
-<div>
-<label>Duración de nota</label>
-<select id="duration">
-<option value="0.25">Corchea</option>
-<option value="0.5" selected>Negra</option>
-<option value="1">Blanca</option>
-<option value="2">Redonda</option>
-</select>
-</div>
-<div>
-<label>Velocidad BPM</label>
+<option>2</option><option>3</option><option selected>4</option>
+<option>5</option><option>6</option>
+</select></div>
+<div><label>Velocidad BPM</label>
 <input id="bpm" type="number" min="40" max="240" value="110">
 </div>
+<div><label>Duración en pulsos</label>
+<select id="duration">
+<option value=".25">1/4</option>
+<option value=".5">1/2</option>
+<option value="1" selected>1 pulso</option>
+<option value="2">2 pulsos</option>
+<option value="4">4 pulsos</option>
+</select></div>
 </div>
 </section>
 
 <section>
-<h2>02 · Generador de notas</h2>
-<p>Selecciona una nota musical para escucharla o agregarla a tu composición.</p>
-<div class="notes" id="keyboard"></div>
-<div class="row" style="margin-top:12px">
-<button class="primary" onclick="addSelected()">+ Agregar nota</button>
-<button onclick="playSelected()">▶ Escuchar nota</button>
+<h2>02 · Piano virtual de 88 teclas</h2>
+<p class="muted">Pulsa las teclas para escuchar música y añadir notas a tu composición.</p>
+<div class="piano-wrap"><div id="piano"></div></div>
+<div class="row">
+<button class="primary" onclick="togglePianoRecord()">● Grabar interpretación</button>
+<button onclick="playLastKey()">▶ Repetir última nota</button>
+<button onclick="clearSong()">Borrar composición</button>
 </div>
-<p id="selectedInfo" class="result">Selecciona una nota.</p>
+<p class="status" id="pianoStatus">Piano preparado.</p>
 </section>
 
 <section>
-<h2>03 · Partitura musical</h2>
-<p style="color:var(--muted)">Representación visual de las notas creadas.</p>
+<h2>03 · Constructor de notas y acordes</h2>
+<div class="grid">
+<div><label>Nota raíz</label>
+<select id="root">
+<option value="0">Do</option><option value="1">Do♯</option>
+<option value="2">Re</option><option value="3">Re♯</option>
+<option value="4">Mi</option><option value="5">Fa</option>
+<option value="6">Fa♯</option><option value="7">Sol</option>
+<option value="8">Sol♯</option><option value="9">La</option>
+<option value="10">La♯</option><option value="11">Si</option>
+</select></div>
+<div><label>Tipo de acorde</label>
+<select id="chordType">
+<option value="major">Mayor</option>
+<option value="minor">Menor</option>
+<option value="dim">Disminuido</option>
+<option value="aug">Aumentado</option>
+<option value="seventh">Séptima</option>
+<option value="maj7">Mayor séptima</option>
+<option value="min7">Menor séptima</option>
+<option value="sus4">Suspendido 4</option>
+</select></div>
+</div>
+<div class="row">
+<button class="primary" onclick="addChord()">+ Crear acorde</button>
+<button onclick="playChord()">▶ Escuchar acorde</button>
+</div>
+<p id="chordInfo" class="status">Selecciona una raíz y un acorde.</p>
+</section>
+
+<section>
+<h2>04 · Escalas musicales</h2>
+<div class="grid">
+<div><label>Escala</label>
+<select id="scaleType">
+<option value="major">Mayor</option>
+<option value="minor">Menor natural</option>
+<option value="pentatonic">Pentatónica</option>
+<option value="blues">Blues</option>
+<option value="harmonic">Menor armónica</option>
+<option value="chromatic">Cromática</option>
+</select></div>
+<div><label>Nota fundamental</label>
+<select id="scaleRoot">
+<option value="0">Do</option><option value="2">Re</option>
+<option value="4">Mi</option><option value="5">Fa</option>
+<option value="7">Sol</option><option value="9">La</option>
+<option value="11">Si</option>
+</select></div>
+</div>
+<button class="primary" onclick="showScale()">Generar escala</button>
+<button onclick="addScale()">Agregar escala a canción</button>
+<div id="scaleResult" class="pills" style="margin-top:12px"></div>
+</section>
+
+<section>
+<h2>05 · Generador automático de melodías</h2>
+<p class="muted">Crea secuencias musicales con distintas estructuras y estilos.</p>
+<div class="grid">
+<div><label>Estilo</label>
+<select id="style">
+<option value="calm">Tranquilo</option>
+<option value="happy">Alegre</option>
+<option value="sad">Melancólico</option>
+<option value="epic">Épico</option>
+<option value="random">Experimental</option>
+</select></div>
+<div><label>Longitud</label>
+<select id="length">
+<option value="8">8 notas</option>
+<option value="16" selected>16 notas</option>
+<option value="32">32 notas</option>
+<option value="64">64 notas</option>
+</select></div>
+</div>
+<div class="row">
+<button class="gold" onclick="generateMelody()">✦ Crear melodía</button>
+<button onclick="generateVariation()">Crear variación</button>
+</div>
+<p class="muted" id="generatorInfo">El generador está preparado.</p>
+</section>
+
+<section>
+<h2>06 · Partitura musical</h2>
+<p class="muted">Representación visual orientativa de la composición en pentagrama.</p>
 <div class="staff">
-<svg id="staff" viewBox="0 0 650 145">
-<g stroke="#526078" stroke-width="1.5">
-<line x1="25" y1="35" x2="630" y2="35"/>
-<line x1="25" y1="53" x2="630" y2="53"/>
-<line x1="25" y1="71" x2="630" y2="71"/>
-<line x1="25" y1="89" x2="630" y2="89"/>
-<line x1="25" y1="107" x2="630" y2="107"/>
+<svg id="staff" viewBox="0 0 900 160">
+<g stroke="#64748b" stroke-width="1.5">
+<line x1="35" y1="35" x2="880" y2="35"/>
+<line x1="35" y1="53" x2="880" y2="53"/>
+<line x1="35" y1="71" x2="880" y2="71"/>
+<line x1="35" y1="89" x2="880" y2="89"/>
+<line x1="35" y1="107" x2="880" y2="107"/>
 </g>
-<text x="28" y="29" font-size="15" fill="#172238">𝄞</text>
+<text x="39" y="105" font-size="70" fill="#172238">𝄞</text>
 <g id="staffNotes"></g>
 </svg>
 </div>
-<p id="noteCount" class="result">0 notas creadas</p>
+<p class="muted">La partitura gráfica es una vista simplificada; no sustituye una notación profesional completa.</p>
 </section>
 
 <section>
-<h2>04 · Secuencia de composición</h2>
-<div id="sequence">
-<p style="color:var(--muted)">Tus notas aparecerán aquí.</p>
-</div>
-<div class="row" style="margin-top:12px">
+<h2>07 · Secuenciador musical</h2>
+<div id="sequence"></div>
+<div class="row">
 <button class="primary" onclick="playSong()">▶ REPRODUCIR</button>
 <button onclick="stopSong()">■ DETENER</button>
 <button onclick="undoNote()">↶ Deshacer</button>
-<button class="danger" onclick="clearSong()">Borrar todo</button>
+<button class="danger" onclick="clearSong()">Limpiar</button>
 </div>
+<p class="status" id="playStatus">Secuenciador preparado.</p>
 </section>
 
 <section>
-<h2>05 · Biblioteca musical VIVE</h2>
-<button class="gold" onclick="saveSong()">Guardar composición</button>
+<h2>08 · Biblioteca de composiciones</h2>
+<button class="gold" onclick="saveSong()">Guardar proyecto</button>
 <div id="library"></div>
 </section>
 
 <section>
-<h2>06 · Exportar y compartir</h2>
+<h2>09 · Exportación musical</h2>
 <div class="row">
-<button onclick="exportSong()">Exportar composición JSON</button>
+<button onclick="exportMIDI()">Exportar MIDI</button>
+<button onclick="exportWAV()">Exportar audio WAV</button>
+<button onclick="exportJSON()">Exportar proyecto JSON</button>
 <button onclick="exportTXT()">Exportar notas TXT</button>
 </div>
-<label>Importar composición JSON</label>
-<input type="file" id="importFile" accept=".json,application/json">
-<button onclick="importSong()">Importar archivo</button>
-<p class="result" id="status">Sistema VIVE preparado.</p>
+<label>Importar proyecto</label>
+<input id="importFile" type="file" accept=".json,application/json">
+<button onclick="importJSON()">Importar proyecto</button>
+<p class="status" id="exportStatus">Exportación preparada.</p>
 </section>
 
 <section>
-<h2>07 · Información musical</h2>
-<div class="pills">
-<span class="pill">Do · C</span>
-<span class="pill">Do♯ · C♯</span>
-<span class="pill">Re · D</span>
-<span class="pill">Re♯ · D♯</span>
-<span class="pill">Mi · E</span>
-<span class="pill">Fa · F</span>
-<span class="pill">Fa♯ · F♯</span>
-<span class="pill">Sol · G</span>
-<span class="pill">Sol♯ · G♯</span>
-<span class="pill">La · A</span>
-<span class="pill">La♯ · A♯</span>
-<span class="pill">Si · B</span>
+<h2>10 · Panel de actividad</h2>
+<div class="grid">
+<div class="pill">Notas creadas: <strong id="countNotes">0</strong></div>
+<div class="pill">Composiciones: <strong id="countSongs">0</strong></div>
+<div class="pill">Duración: <strong id="countTime">0 s</strong></div>
 </div>
-<p style="color:var(--muted)">
-VIVE permite trabajar con las doce notas cromáticas,
-diferentes octavas y duraciones musicales.
-</p>
+<p class="muted">Los proyectos se guardan localmente en el navegador de este dispositivo.</p>
 </section>
-
 </main>
-
-<footer>VIVE · Repositorio de Creación Musical</footer>
+<footer>VIVE · Laboratorio Musical · 2.0</footer>
 
 <script>
-const names=[
-["Do","C"],["Do♯","C♯"],["Re","D"],["Re♯","D♯"],
-["Mi","E"],["Fa","F"],["Fa♯","F♯"],["Sol","G"],
-["Sol♯","G♯"],["La","A"],["La♯","A♯"],["Si","B"]
-];
-
-let selected=0;
+"use strict";
+const NAMES=["Do","Do♯","Re","Re♯","Mi","Fa","Fa♯","Sol","Sol♯","La","La♯","Si"];
+const SEMI=[0,2,4,5,7,9,11];
+const CHORDS={
+major:[0,4,7],minor:[0,3,7],dim:[0,3,6],
+aug:[0,4,8],seventh:[0,4,7,10],
+maj7:[0,4,7,11],min7:[0,3,7,10],sus4:[0,5,7]
+};
+const SCALES={
+major:[0,2,4,5,7,9,11],
+minor:[0,2,3,5,7,8,10],
+pentatonic:[0,2,4,7,9],
+blues:[0,3,5,6,7,10],
+harmonic:[0,2,3,5,7,8,11],
+chromatic:[0,1,2,3,4,5,6,7,8,9,10,11]
+};
 let composition=[];
 let library=[];
 let audio=null;
+let selectedMidi=60;
+let recording=false;
+let lastMidi=60;
 let playToken=0;
+let scaleCache=[];
+let pianoHeld=new Set();
 
-try{
-library=JSON.parse(localStorage.getItem("VIVE_LIBRARY")||"[]");
-}catch(e){library=[]}
+try{library=JSON.parse(localStorage.getItem("VIVE_LIBRARY_2")||"[]");}
+catch(e){library=[];}
 
-function frequency(index,octave){
-return 440*Math.pow(2,(octave*12+index-57)/12);
-}
-
-function audioContext(){
+function ctx(){
 if(!audio){
 const AC=window.AudioContext||window.webkitAudioContext;
-if(!AC)throw Error("Audio no disponible en este navegador");
+if(!AC)throw Error("Este navegador no soporta Web Audio.");
 audio=new AC();
 }
 if(audio.state==="suspended")audio.resume();
 return audio;
 }
-
-function tone(index,octave,duration){
-const ctx=audioContext();
-const osc=ctx.createOscillator();
-const gain=ctx.createGain();
-osc.type="sine";
-osc.frequency.value=frequency(index,octave);
-gain.gain.setValueAtTime(.0001,ctx.currentTime);
-gain.gain.exponentialRampToValueAtTime(.22,ctx.currentTime+.025);
-gain.gain.setTargetAtTime(.0001,ctx.currentTime+duration*.8,.04);
-osc.connect(gain);
-gain.connect(ctx.destination);
-osc.start();
-osc.stop(ctx.currentTime+duration+.15);
+function midiFreq(m){return 440*Math.pow(2,(m-69)/12);}
+function instrumentSound(midi,duration=.5,when=0,type=null,velocity=.8){
+const c=ctx(),inst=type||document.getElementById("instrument").value;
+const start=c.currentTime+when;
+const end=start+Math.max(.08,duration);
+const master=c.createGain();
+master.connect(c.destination);
+master.gain.setValueAtTime(.0001,start);
+master.gain.linearRampToValueAtTime(.18*velocity,start+.025);
+master.gain.setTargetAtTime(.0001,end,.06);
+const osc=c.createOscillator();
+const osc2=c.createOscillator();
+const mix=c.createGain();
+osc.type=inst==="organ"?"square":
+inst==="strings"?"sawtooth":
+inst==="flute"?"sine":
+inst==="bass"?"triangle":
+inst==="synth"?"sawtooth":"triangle";
+osc.frequency.setValueAtTime(midiFreq(midi),start);
+osc2.type="sine";
+osc2.frequency.setValueAtTime(midiFreq(midi)*2,start);
+osc.connect(mix);osc2.connect(mix);
+mix.gain.value=inst==="piano"?.65:.35;
+mix.connect(master);
+osc.start(start);osc2.start(start);
+osc.stop(end+.12);osc2.stop(end+.12);
 }
-
-function renderKeyboard(){
-const el=document.getElementById("keyboard");
-el.innerHTML="";
-names.forEach((n,i)=>{
+function noteName(m){
+return NAMES[((m%12)+12)%12]+" "+(Math.floor(m/12)-1);
+}
+function addMidi(midi,duration=null){
+const dur=duration||+document.getElementById("duration").value;
+composition.push({midi,duration:dur,velocity:.8});
+lastMidi=midi;
+renderAll();
+}
+function playMidi(midi){
+try{
+instrumentSound(midi,.55);
+lastMidi=midi;
+if(recording)addMidi(midi);
+}catch(e){status("Audio: "+e.message);}
+}
+function buildPiano(){
+const p=document.getElementById("piano");
+p.innerHTML="";
+for(let m=21;m<=108;m++){
+const pc=m%12;
+const black=[1,3,6,8,10].includes(pc);
+const k=document.createElement("div");
+k.className="key "+(black?"black":"white");
+k.dataset.midi=m;
+k.title=noteName(m);
+if(!black && (pc===0||pc===5)){
+const oct=Math.floor(m/12)-1;
+k.textContent=NAMES[pc]+oct;
+}
+if(black)k.textContent=NAMES[pc];
+k.onpointerdown=e=>{
+e.preventDefault();
+k.classList.add("active");
+pianoHeld.add(m);
+selectedMidi=m;
+playMidi(m);
+};
+k.onpointerup=()=>{k.classList.remove("active");pianoHeld.delete(m);};
+k.onpointerleave=()=>{k.classList.remove("active");pianoHeld.delete(m);};
+p.appendChild(k);
+}
+}
+function togglePianoRecord(){
+recording=!recording;
+document.querySelector('[onclick="togglePianoRecord()"]').textContent=
+recording?"■ Finalizar grabación":"● Grabar interpretación";
+document.getElementById("pianoStatus").textContent=
+recording?"Grabación activa: toca las teclas.":"Grabación finalizada.";
+}
+function playLastKey(){playMidi(lastMidi);}
+function addChord(){
+const root=+document.getElementById("root").value;
+const type=document.getElementById("chordType").value;
+const octave=+document.getElementById("octave").value;
+const base=(octave+1)*12+root;
+const chord=CHORDS[type];
+chord.forEach(n=>addMidi(base+n,1));
+document.getElementById("chordInfo").textContent=
+"Creado: "+NAMES[root]+" "+type+" · "+chord.length+" notas.";
+}
+function playChord(){
+const root=+document.getElementById("root").value;
+const base=(+document.getElementById("octave").value+1)*12+root;
+CHORDS[document.getElementById("chordType").value]
+.forEach((n,i)=>instrumentSound(base+n,.9,i*.025));
+}
+function getScale(){
+const root=+document.getElementById("scaleRoot").value;
+return SCALES[document.getElementById("scaleType").value]
+.map(n=>(+document.getElementById("octave").value+1)*12+root+n);
+}
+function showScale(){
+scaleCache=getScale();
+document.getElementById("scaleResult").innerHTML="";
+scaleCache.forEach(m=>{
 const b=document.createElement("button");
-b.className="note"+(selected===i?" selected":"");
-b.innerHTML=n[0]+"<small>"+n[1]+"</small>";
-b.onclick=()=>selectNote(i);
-el.appendChild(b);
+b.className="pill";
+b.textContent=noteName(m);
+b.onclick=()=>playMidi(m);
+document.getElementById("scaleResult").appendChild(b);
 });
 }
-
-function selectNote(i){
-selected=i;
-renderKeyboard();
-document.getElementById("selectedInfo").textContent=
-"Nota seleccionada: "+names[i][0]+" ("+names[i][1]+")";
+function addScale(){
+if(!scaleCache.length)showScale();
+scaleCache.forEach(m=>addMidi(m,.5));
 }
-
-function playSelected(){
-try{
-tone(selected,+document.getElementById("octave").value,.5);
-}catch(e){message(e.message)}
+function generateMelody(){
+const len=+document.getElementById("length").value;
+const style=document.getElementById("style").value;
+const root=+document.getElementById("scaleRoot").value;
+const oct=+document.getElementById("octave").value;
+const scale=SCALES[document.getElementById("scaleType").value];
+let prev=3;
+composition=[];
+for(let i=0;i<len;i++){
+let step;
+if(style==="calm")step=[0,1,2,3,2,1,0,4][i%8];
+else if(style==="happy")step=[0,2,4,3,5,4,2,6][i%8];
+else if(style==="sad")step=[0,2,1,4,3,2,1,0][i%8];
+else if(style==="epic")step=[0,4,2,5,3,6,4,7][i%8];
+else step=Math.floor(Math.random()*scale.length);
+if(style==="random")prev=step;
+else prev=step;
+const octaveShift=(style==="epic"&&i%8>=4)?1:0;
+composition.push({
+midi:(oct+1+octaveShift)*12+root+scale[prev%scale.length],
+duration:i%4===3?1:.5,velocity:.8
+});
 }
-
-function addSelected(){
-const octave=+document.getElementById("octave").value;
-const duration=+document.getElementById("duration").value;
-composition.push({index:selected,octave,duration});
-renderComposition();
+renderAll();
+document.getElementById("generatorInfo").textContent=
+"Melodía generada: "+len+" notas · "+style+".";
 }
-
-function renderComposition(){
+function generateVariation(){
+if(!composition.length)return generateMelody();
+composition=composition.map((n,i)=>({
+...n,midi:n.midi+(i%4===2?2:i%4===0?-2:0)
+}));
+renderAll();
+document.getElementById("generatorInfo").textContent="Variación creada.";
+}
+function renderSequence(){
 const box=document.getElementById("sequence");
 box.innerHTML="";
-if(!composition.length){
-box.innerHTML='<p style="color:#9bacc7">Tus notas aparecerán aquí.</p>';
-}else{
 composition.forEach((n,i)=>{
-const item=document.createElement("div");
-item.className="noteitem";
-item.innerHTML=names[n.index][0]+"<small>"+n.octave+
-" · "+n.duration+" t</small>";
-item.title="Nota "+(i+1);
-box.appendChild(item);
+const d=document.createElement("div");
+d.className="noteitem";
+const title=document.createElement("strong");
+title.textContent=noteName(n.midi);
+const small=document.createElement("small");
+small.textContent="Pulso "+n.duration;
+const del=document.createElement("button");
+del.textContent="×";
+del.onclick=()=>{composition.splice(i,1);renderAll();};
+d.append(title,small,del);
+box.appendChild(d);
+});
+if(!composition.length)box.textContent="Agrega notas para comenzar.";
+}
+function renderStaff(){
+const g=document.getElementById("staffNotes");
+g.innerHTML="";
+composition.slice(0,36).forEach((n,i)=>{
+const x=115+i*21;
+const y=107-((n.midi-60)*4.5);
+const yy=Math.max(10,Math.min(140,y));
+const c=document.createElementNS("http://www.w3.org/2000/svg","ellipse");
+c.setAttribute("cx",x);c.setAttribute("cy",yy);
+c.setAttribute("rx",7);c.setAttribute("ry",5);
+c.setAttribute("fill","#172238");
+g.appendChild(c);
+const stem=document.createElementNS("http://www.w3.org/2000/svg","line");
+stem.setAttribute("x1",x+6);stem.setAttribute("x2",x+6);
+stem.setAttribute("y1",yy);stem.setAttribute("y2",yy-27);
+stem.setAttribute("stroke","#172238");stem.setAttribute("stroke-width","2");
+g.appendChild(stem);
 });
 }
-document.getElementById("noteCount").textContent=
-composition.length+" notas creadas";
-drawStaff();
+function renderAll(){
+renderSequence();renderStaff();
+document.getElementById("countNotes").textContent=composition.length;
+const beats=composition.reduce((a,n)=>a+n.duration,0);
+document.getElementById("countTime").textContent=
+Math.round(beats*60/(+document.getElementById("bpm").value||110))+" s";
 }
-
-function drawStaff(){
-const group=document.getElementById("staffNotes");
-group.innerHTML="";
-const ns=composition.slice(0,24);
-ns.forEach((n,i)=>{
-const x=85+i*23;
-const y=107-(n.index%12)*5.5-(n.octave-4)*21;
-const circle=document.createElementNS(
-"http://www.w3.org/2000/svg","ellipse");
-circle.setAttribute("cx",x);
-circle.setAttribute("cy",Math.max(12,Math.min(130,y)));
-circle.setAttribute("rx",7);
-circle.setAttribute("ry",5);
-circle.setAttribute("fill","#172238");
-group.appendChild(circle);
-if(i>0&&i%4===0){
-const line=document.createElementNS(
-"http://www.w3.org/2000/svg","line");
-line.setAttribute("x1",x-12);
-line.setAttribute("x2",x-12);
-line.setAttribute("y1",20);
-line.setAttribute("y2",115);
-line.setAttribute("stroke","#abb4c4");
-group.appendChild(line);
-}
-});
-}
-
 function stopSong(){
 playToken++;
-message("Reproducción detenida.");
+document.getElementById("playStatus").textContent="Reproducción detenida.";
 }
-
 async function playSong(){
-if(!composition.length)return message("Agrega notas primero.");
+if(!composition.length)return status("No hay notas para reproducir.");
 stopSong();
 const token=playToken;
-try{
-const ctx=audioContext();
 const bpm=Math.max(40,Math.min(240,+document.getElementById("bpm").value||110));
+let time=0;
+try{
+ctx();
 for(const n of composition){
-if(token!==playToken)break;
-tone(n.index,n.octave,n.duration*60/bpm);
-await new Promise(r=>setTimeout(r,n.duration*60000/bpm));
+if(token!==playToken)return;
+instrumentSound(n.midi,n.duration*60/bpm,time,null,n.velocity||.8);
+time+=n.duration*60/bpm;
 }
-if(token===playToken)message("Reproducción finalizada.");
-}catch(e){message(e.message)}
+document.getElementById("playStatus").textContent="Reproduciendo composición...";
+await new Promise(r=>setTimeout(r,time*1000));
+if(token===playToken)document.getElementById("playStatus").textContent="Reproducción terminada.";
+}catch(e){status(e.message);}
 }
-
-function undoNote(){
-composition.pop();
-renderComposition();
+function undoNote(){composition.pop();renderAll();}
+function clearSong(){stopSong();composition=[];renderAll();}
+function status(t){document.getElementById("exportStatus").textContent=t;}
+function persist(){
+localStorage.setItem("VIVE_LIBRARY_2",JSON.stringify(library));
 }
-
-function clearSong(){
-stopSong();
-composition=[];
-renderComposition();
-}
-
-function message(t){
-document.getElementById("status").textContent=t;
-}
-
 function saveSong(){
-if(!composition.length)return message("No hay notas para guardar.");
-const song={
+if(!composition.length)return status("Agrega notas antes de guardar.");
+library.unshift({
 id:Date.now(),
-name:document.getElementById("songName").value||"Composición sin título",
+name:document.getElementById("songName").value||"Sin título",
 bpm:+document.getElementById("bpm").value||110,
+instrument:document.getElementById("instrument").value,
 notes:composition.map(n=>({...n})),
 date:new Date().toLocaleString()
-};
-library.unshift(song);
-persist();
-renderLibrary();
-message("Composición guardada en VIVE.");
+});
+persist();renderLibrary();
+status("Proyecto guardado en la biblioteca.");
 }
-
-function persist(){
-localStorage.setItem("VIVE_LIBRARY",JSON.stringify(library));
-}
-
 function renderLibrary(){
 const el=document.getElementById("library");
 el.innerHTML="";
-if(!library.length){
-el.textContent="Todavía no tienes composiciones guardadas.";
-return;
-}
-library.forEach(song=>{
-const div=document.createElement("div");
-div.className="song";
+document.getElementById("countSongs").textContent=library.length;
+if(!library.length){el.textContent="Tu biblioteca está vacía.";return;}
+library.forEach(s=>{
+const d=document.createElement("div");d.className="song";
 const info=document.createElement("div");
-const title=document.createElement("strong");
-title.textContent=song.name;
+const b=document.createElement("strong");b.textContent=s.name;
 const small=document.createElement("small");
-small.textContent=" · "+song.notes.length+" notas · "+song.bpm+" BPM";
-info.append(title,small);
+small.textContent=s.notes.length+" notas · "+s.bpm+" BPM · "+s.date;
+info.append(b,small);
 const actions=document.createElement("div");
-const load=document.createElement("button");
-load.textContent="Abrir";
-load.onclick=()=>loadSong(song.id);
-const del=document.createElement("button");
-del.textContent="✕";
-del.className="danger";
-del.onclick=()=>deleteSong(song.id);
-actions.append(load,del);
-div.append(info,actions);
-el.append(div);
+const open=document.createElement("button");open.textContent="Abrir";
+open.onclick=()=>loadSong(s.id);
+const del=document.createElement("button");del.textContent="×";del.className="danger";
+del.onclick=()=>{library=library.filter(x=>x.id!==s.id);persist();renderLibrary();};
+actions.append(open,del);d.append(info,actions);el.append(d);
 });
 }
-
 function loadSong(id){
-const s=library.find(x=>x.id===id);
-if(!s)return;
+const s=library.find(x=>x.id===id);if(!s)return;
 composition=s.notes.map(n=>({...n}));
 document.getElementById("songName").value=s.name;
 document.getElementById("bpm").value=s.bpm;
-renderComposition();
-message("Composición cargada.");
+document.getElementById("instrument").value=s.instrument||"piano";
+renderAll();status("Proyecto cargado.");
 }
-
-function deleteSong(id){
-library=library.filter(s=>s.id!==id);
-persist();
-renderLibrary();
+function download(blob,name){
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");a.href=url;a.download=name;a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
-
-function exportSong(){
+function exportJSON(){
 const data={
-app:"VIVE",version:1,
+app:"VIVE",version:2,
 name:document.getElementById("songName").value,
 bpm:+document.getElementById("bpm").value,
+instrument:document.getElementById("instrument").value,
 notes:composition
 };
-download(JSON.stringify(data,null,2),"VIVE_composicion.json","application/json");
+download(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),"VIVE_proyecto.json");
+status("Proyecto JSON exportado.");
 }
-
 function exportTXT(){
-const lines=composition.map((n,i)=>
-(i+1)+". "+names[n.index][0]+" · Octava "+n.octave+
-" · Duración "+n.duration);
-download(lines.join("\n"),"VIVE_notas.txt","text/plain");
+const txt=composition.map((n,i)=>
+(i+1)+". "+noteName(n.midi)+" · duración "+n.duration).join("\n");
+download(new Blob([txt],{type:"text/plain"}),"VIVE_notas.txt");
+status("Notas exportadas.");
 }
-
-function download(content,name,type){
-const blob=new Blob([content],{type});
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=url;a.download=name;a.click();
-setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-function importSong(){
+function importJSON(){
 const file=document.getElementById("importFile").files[0];
-if(!file)return message("Selecciona un archivo JSON.");
+if(!file)return status("Selecciona un archivo.");
 const reader=new FileReader();
 reader.onload=()=>{
 try{
-const data=JSON.parse(reader.result);
-if(!Array.isArray(data.notes))throw Error("Formato incorrecto");
-const valid=data.notes.every(n=>
-Number.isInteger(n.index)&&n.index>=0&&n.index<12&&
-Number.isInteger(n.octave)&&n.octave>=0&&n.octave<=9&&
-Number.isFinite(n.duration)&&n.duration>0&&n.duration<=4);
-if(!valid)throw Error("Notas no válidas");
-composition=data.notes;
-document.getElementById("songName").value=data.name||"Importada";
-document.getElementById("bpm").value=data.bpm||110;
-renderComposition();
-message("Composición importada.");
-}catch(e){message("Error: "+e.message)}
+const d=JSON.parse(reader.result);
+if(!Array.isArray(d.notes)||d.notes.length>10000)throw Error("Proyecto inválido.");
+if(!d.notes.every(n=>Number.isInteger(n.midi)&&n.midi>=0&&n.midi<=127&&Number.isFinite(n.duration)&&n.duration>0&&n.duration<=16))throw Error("Notas inválidas.");
+composition=d.notes.map(n=>({...n}));
+document.getElementById("songName").value=d.name||"Proyecto importado";
+document.getElementById("bpm").value=d.bpm||110;
+if(d.instrument)document.getElementById("instrument").value=d.instrument;
+renderAll();status("Proyecto importado correctamente.");
+}catch(e){status("Error: "+e.message);}
 };
 reader.readAsText(file);
 }
-
-renderKeyboard();
-renderComposition();
+function exportMIDI(){
+if(!composition.length)return status("No hay notas para exportar.");
+const bytes=[];
+const put16=n=>bytes.push((n>>8)&255,n&255);
+const put32=n=>bytes.push((n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255);
+const str=s=>[...s].forEach(c=>bytes.push(c.charCodeAt(0)));
+const vlq=n=>{
+let buffer=n&127;
+while((n>>=7)){buffer<<=8;buffer|=((n&127)|128);}
+while(true){bytes.push(buffer&255);if(buffer&128)buffer>>=8;else break;}
+};
+str("MThd");put32(6);put16(0);put16(1);put16(480);
+const events=[];
+let tick=0;
+composition.forEach(n=>{
+const start=tick;
+const len=Math.max(1,Math.round(n.duration*480));
+events.push({t:start,data:[0x90,n.midi,90]});
+events.push({t:start+len,data:[0x80,n.midi,0]});
+tick+=len;
+});
+events.sort((a,b)=>a.t-b.t);
+const track=[];
+let last=0;
+events.forEach(e=>{
+const delta=e.t-last;
+let v=delta,buf=v&127;
+while((v>>=7)){buf<<=8;buf|=((v&127)|128);}
+while(true){track.push(buf&255);if(buf&128)buf>>=8;else break;}
+track.push(...e.data);last=e.t;
+});
+track.push(0,0xff,0x2f,0);
+str("MTrk");put32(track.length);bytes.push(...track);
+download(new Blob([new Uint8Array(bytes)],{type:"audio/midi"}),"VIVE_composicion.mid");
+status("Archivo MIDI exportado.");
+}
+function encodeWav(buffer){
+const channels=buffer.numberOfChannels;
+const length=buffer.length;
+const sampleRate=buffer.sampleRate;
+const dataSize=length*channels*2;
+const ab=new ArrayBuffer(44+dataSize);
+const v=new DataView(ab);
+function textAt(o,s){for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));}
+textAt(0,"RIFF");v.setUint32(4,36+dataSize,true);
+textAt(8,"WAVE");textAt(12,"fmt ");
+v.setUint32(16,16,true);v.setUint16(20,1,true);
+v.setUint16(22,channels,true);v.setUint32(24,sampleRate,true);
+v.setUint32(28,sampleRate*channels*2,true);
+v.setUint16(32,channels*2,true);v.setUint16(34,16,true);
+textAt(36,"data");v.setUint32(40,dataSize,true);
+let offset=44;
+for(let i=0;i<length;i++){
+for(let c=0;c<channels;c++){
+let s=buffer.getChannelData(c)[i];
+s=Math.max(-1,Math.min(1,s));
+v.setInt16(offset,s<0?s*32768:s*32767,true);offset+=2;
+}}
+return new Blob([ab],{type:"audio/wav"});
+}
+async function exportWAV(){
+if(!composition.length)return status("No hay notas para exportar.");
+const bpm=Math.max(40,Math.min(240,+document.getElementById("bpm").value||110));
+const rate=44100;
+const total=composition.reduce((a,n)=>a+n.duration*60/bpm,0)+1;
+if(total>300)return status("La exportación está limitada a 5 minutos.");
+try{
+const AC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+if(!AC)throw Error("Audio WAV no compatible en este navegador.");
+const offline=new AC(1,Math.ceil(total*rate),rate);
+let t=0;
+composition.forEach(n=>{
+const start=t,end=t+n.duration*60/bpm;
+const osc=offline.createOscillator();
+const gain=offline.createGain();
+const inst=document.getElementById("instrument").value;
+osc.type=inst==="organ"?"square":inst==="strings"?"sawtooth":inst==="bass"?"triangle":"sine";
+osc.frequency.value=midiFreq(n.midi);
+gain.gain.setValueAtTime(.0001,start);
+gain.gain.linearRampToValueAtTime(.18,start+.025);
+gain.gain.setTargetAtTime(.0001,end,.06);
+osc.connect(gain);gain.connect(offline.destination);
+osc.start(start);osc.stop(end+.12);t=end;
+});
+const rendered=await offline.startRendering();
+download(encodeWav(rendered),"VIVE_audio.wav");
+status("Audio WAV generado.");
+}catch(e){status("No se pudo generar WAV: "+e.message);}
+}
+buildPiano();
+renderAll();
 renderLibrary();
 </script>
 </body>
